@@ -1,0 +1,60 @@
+Polynomial families of equal-prime-support triples through degree five
+Review copy dated 30 November 2026
+
+Read polynomial-triples.pdf for the finite algebraic obstruction (Theorem 1)
+and its consequence for pairs of triples (Corollary 2). The TeX source is
+polynomial-triples.tex. OpenAI Codex developed the computation and drafted
+the note. Its dependence on Sunay Venkat's preprint is identified in the
+text and references.
+
+Run both scripts from the unpacked directory. Tested with Python 3.14.10,
+python-flint 0.9.0 and SymPy 1.14.0. One way to reproduce this on macOS or
+Linux is to run the following commands in a shell.
+
+    python3.14 -m venv .venv
+    .venv/bin/python -m pip install python-flint==0.9.0 sympy==1.14.0
+    .venv/bin/python check_polynomial_triples.py
+    .venv/bin/python crosscheck_polynomial_triples.py
+
+Use a normal Python interpreter with assertions enabled. After dependency
+installation both checks run locally and take no inputs. The .tex source
+can be compiled with Tectonic or a LaTeX installation with the standard
+amsmath, amssymb, amsthm, geometry, booktabs and hyperref packages.
+
+Primary calculation
+-------------------
+
+The four rows show the degrees, the number of multisets with a fixed
+coefficient, the number with a free coefficient, and the number of negative
+rational exceptional substitutions. A substitution counts once per family.
+
+       degrees     fixed     free     substitutions
+        (2, 3)         2        0                 0
+        (3, 4)         4        3                 0
+        (5, 6)       243      611                82
+        (5, 7)        24      130                48
+
+All candidates are excluded. The criterion compares the odd degree of
+a discriminant to the upper bound m-1 for an earlier coordinate of degree m.
+
+Second calculation
+------------------
+
+The second program builds the multisets from the columns first and matches
+them individually to the primary enumeration. It constructs each fixed or
+exceptional curve by interpolation in the opposite order. Using SymPy's
+Python arithmetic backend, it recomputes the discriminants of the 273 fixed
+curves and the 130 exceptional substitutions.
+
+For every exceptional polynomial in the free families it also verifies the
+product of its reported factors. Each nonlinear factor is then checked over a
+small prime field where its leading coefficient is nonzero and it has no root.
+A rational root would give a root in that field. The numbers of nonlinear
+factor occurrences certified in the four rows are 0, 3, 1830 and 394.
+The largest prime needed is 37. FLINT supplies the generic discriminants and
+squarefree decomposition to both programs.
+
+The algebraic points that connect these computations to the conjecture are
+the S-unit argument on page 1, the exhaustiveness of the six fibre lists on
+page 2, and specialization of the discriminant on page 3. These are natural
+places to focus a mathematical review.

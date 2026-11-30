@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.78in,bottom=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial families of equal-prime-support triples through degree five},pdfsubject={Research note for mathematical review}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\M}{\{-1,0,1\}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\lc}{lc}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Polynomial families of equal-prime-support\\[3pt]
+triples through degree five\par}
+\vspace{7pt}
+{\small Research note for review \enspace$\cdot$\enspace 30 November 2026}
+\end{center}
+\vspace{3pt}
+
+Write $T(x)=(x-1)x(x+1)$ and let $\rad N$ be the product of the distinct
+prime divisors of $N$. Two triples of consecutive positive integers with
+centers $2\le x\le y-3$ have the same prime divisors when
+$\rad T(x)=\rad T(y)$. A known example has centers $2651$ and $58564$.
+It lies on the polynomial family $x=t(2t^2-1)$, $y=4t^4$ at $t=11$.
+Venkat determined the two matches in that family
+and excluded a birational quartic earlier coordinate
+\cite[\S4.5 and Proposition~7.3]{venkat}. The computation below extends
+his method to the quintic case and includes the two smaller coprime degree pairs.
+
+\begin{theorem}\label{thm:geometry}
+For $f,g\in\Q[t]$ of respective degrees $(m,n)$ in
+$\{(2,3),(3,4),(5,6),(5,7)\}$, suppose $\lc(f)^n/\lc(g)^m>0$. With $M=\M$,
+the two sets $f^{-1}(M)$ and $g^{-1}(M)$ differ at two or more distinct
+points of $\overline{\Q}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:triples}
+Fix $f,g\in\Q[t]$ with $\deg f\le5$, allowing constant polynomials.
+Only finitely many distinct pairs $(x,y)=(f(t),g(t))$ with $t\in\Q$ satisfy
+$x,y\in\mathbb Z$, $2\le x\le y-3$ and $\rad T(x)=\rad T(y)$.
+\end{corollary}
+
+The finite set may depend on both polynomials. The unrestricted problem ranges
+over all integer pairs \cite{erdos}. Lebowitz-Lockard gives counting bounds in terms of height \cite{ll}.
+
+\section{From common primes to three marked fibres}
+
+Put $E_f=f^{-1}(M)$ and $E_g=g^{-1}(M)$ as sets. For nonconstant $f,g$
+of degrees $m,n$,
+infinitely many admissible parameters require $|E_f\triangle E_g|\le1$.
+Here is the $S$-unit argument behind the marked-point criterion of
+\cite[\S3.1]{venkat}. Clearing denominators in $f(t)-x$ bounds the denominator
+of $t$ by the rational-root theorem. Work in a splitting field of $T(f)T(g)$.
+Choose a finite set of places $S$ containing the archimedean places and all
+denominator primes for the parameters, roots and polynomial coefficients.
+Enlarge $S$ so that both leading coefficients and all nonzero differences
+of roots are units outside $S$.
+Outside $S$, a reduction of $t$ to an exclusive root would give a rational prime
+dividing precisely one integer block product. Therefore $t-\alpha$ is an $S$-unit
+for every exclusive root $\alpha$. For two such roots $\alpha\ne\beta$, the
+$S$-units $(t-\alpha)/(\beta-\alpha)$ and $(\beta-t)/(\beta-\alpha)$ sum to
+one. The $S$-unit theorem gives finitely many $t$ \cite{bs}.
+
+The three fibres of a degree-$d$ polynomial contain at least $2d+1$
+distinct points. Their $3d$ roots, counted with multiplicity, have at most
+$d-1$ repetitions by the derivative. Thus $2n+1\le |E_g|\le |E_f|+1\le3m+1$.
+On an infinite admissible sequence $|t|$ is unbounded, since the denominators
+are bounded, and the order of the positive centers forces $m\le n$ and
+$\lc(f)^n/\lc(g)^m>0$. Together these facts give
+\[
+ m\le n\le \lfloor 3m/2\rfloor.
+\]
+
+For $m=1$ this gives a line. Venkat proves finiteness on lines.
+For equal degrees $m>1$ and nonlinear image, his Lemma~5.4
+requires the leading-coefficient ratio $\lc(g)/\lc(f)=u/v$ in lowest terms
+to satisfy $1<u/v<2$ and $u^2v\mid m$ \cite{venkat}. This requires $m\ge18$.
+His Proposition~7.3 treats a birational earlier coordinate of degree four.
+For a nonbirational quartic parametrization, let $e=[\Q(t):\Q(f,g)]>1$.
+The common image has rational function field by L\"uroth's theorem. Both
+coordinates have just one pole there, the rational image of $t=\infty$.
+Choose a generator $h$ with a pole at that point. Then $f$ and $g$ are
+polynomials in $h$ and the earlier degree is $4/e\in\{1,2\}$.
+A constant later center bounds the earlier center. A constant admissible
+earlier center gives a fixed finite set of primes, so the consecutive later
+entries $y,y+1$ are $S$-units and \cite{bs} again applies. This proves
+Corollary~\ref{cor:triples} once Theorem~\ref{thm:geometry} is established.
+
+\section{Reconstructing the implicit equation}
+
+For each degree pair in Theorem~\ref{thm:geometry}, suppose that
+$|E_f\triangle E_g|\le1$. Coprimality gives $\Q(f,g)=\Q(t)$ since the
+field index divides both $m$ and $n$. Write $X=f(t)$, $Y=g(t)$ and form
+$F(X,Y)=\prod_{g(t_i)=Y}(X-f(t_i))$. Symmetry in the $t_i$ gives
+polynomial coefficients in $Y$, and birationality makes $F$ the irreducible
+equation of the image. Its $X$-degree is $n$ and its $Y$-degree is $m$.
+As $Y$ grows, $|f(t_i)|=O(|Y|^{m/n})$. Thus every monomial
+$X^iY^j$ has $mi+nj\le mn$. Coprimality forces the part of highest
+weight to be $X^n+aY^m$, where $a=-\lc(f)^n/\lc(g)^m<0$.
+
+At each $r,s\in M$ write $F(r,Y)=aP_r(Y)$ and $F(X,s)=Q_s(X)$
+with $P_r,Q_s$ monic. The roots of $P_r$ are the values of $g$ on
+$f^{-1}(r)$ with the multiplicities of $f-r$ there. This follows also by
+writing $F(X,Y)=a\prod_{f(t_j)=X}(Y-g(t_j))$. The analogous statement
+holds for $Q_s$. Across all six lists there can be just one distinct value
+outside $M$, in a single row or column. Its multiplicity may exceed one.
+
+\begin{enumerate}
+\item The row sums of roots are affine in $r$, since the $Y^{m-1}$
+coefficient has $X$-degree at most one. Column root sums are constant,
+and their sums of squares are affine in $s$, by the coefficients of
+$X^{n-1}$ and $X^{n-2}$ and Newton's identities.
+\item The common column sum lies in $[-n,n]\cap\mathbb Z$ since at least
+two columns use only marks. In an exceptional column, specifying the other
+roots and the exceptional multiplicity determines the remaining value.
+In an exceptional row the other two row sums determine that row sum.
+Its exceptional multiplicity $h$ satisfies $3m-h\ge2n+1$ because the
+remaining entries cover all of $E_g$.
+\item Let $u_{rs}$ be the multiplicity of $s$ in row $r$ and $v_{rs}$
+that of $r$ in column $s$. These counts vanish at the same cells.
+At most $\min(u_{rs},v_{rs})$ distinct parameters occupy the cell.
+Write $B=\sum_{r,s}\min(u_{rs},v_{rs})$. Then $B$ plus the number of
+exceptional rows is at least $2m+1$. The column version gives $2n+1$.
+\item Each cell satisfies $aP_r(s)=Q_s(r)$. Any nonzero cell
+evaluation fixes the same negative rational $a$. If all nine vanish,
+keep $a$ as a free parameter.
+\end{enumerate}
+
+These tests cover the possibilities by enumerating multisets of marks
+and inserting the exceptional value using its prescribed sum. For all
+four degree pairs, $3m+3n>mn$. Thus a monomial with $X$-degree at least
+three has $Y$-degree at most two. Interpolate the three columns
+quadratically in $Y$ to get $H(X,Y)$. Then $F-H$ has $X$-degree at most two
+and its three row values recover it. In particular the six lists determine
+$F$ for every retained value of $a$. This is the interpolation used in
+\cite[Proposition~7.3]{venkat}.
+
+\subsection*{The discriminant obstruction}
+
+Define the odd part of a polynomial to be the product of its distinct
+irreducible factors of odd multiplicity, up to a nonzero scalar. If the
+reconstruction comes from $f,g$, the odd part of $\disc_Y F$ has
+$X$-degree at most $m-1$. Indeed, for the $m$ roots $t_i$ of $f(t)=X$,
+\[
+ \prod_{i<j}\frac{g(t_i)-g(t_j)}{t_i-t_j}\in\Q(X)^\times .
+\]
+The product is symmetric and birationality ensures that its numerator
+is nonzero. Hence $\disc_Y F$ and $\disc_t(f(t)-X)$ differ by a constant
+times a square in $\Q(X)$. Their finite orders have the same parity.
+The latter discriminant is proportional to $\prod_{f'(c)=0}(X-f(c))$,
+counting multiplicities, and has degree $m-1$.
+
+\section{Specialization and verification}
+
+Set $D=\disc_Y F$ for a family with free coefficient $a$. Its squarefree
+factorization gives $D=C(a)GU^2$ up to a scalar. Here $G$ includes each
+factor of odd multiplicity and positive $X$-degree once. In every retained family,
+$d=\deg_X G>m-1$. Away from the zeros of
+\[
+ A(a)=\lc_X(G)\disc_X(G)
+\]
+the specialization of $G$ is squarefree and has degree $d$. If $D$
+specializes to a nonzero polynomial, its odd degree there is $d$. An
+identically zero specialization of $D$ would contradict irreducibility in
+characteristic zero, since the leading coefficient $a$ stays nonzero.
+Factor $A$ over $\Q$ and recompute $\disc_Y F$ from the specialized
+original equation at every negative rational root.
+
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Degrees $(m,n)$ & Fixed curves & Free families & Exceptions tested & Survivors\\
+\midrule
+$(2,3)$ & 2 & 0 & 0 & 0\\
+$(3,4)$ & 4 & 3 & 0 & 0\\
+$(5,6)$ & 243 & 611 & 82 & 0\\
+$(5,7)$ & 24 & 130 & 48 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table counts an exceptional coefficient separately for each family in
+which it occurs. In the quintic cases the least odd degree among all fixed
+and exceptional curves was ten, against a maximum of four. All generic
+families also exceeded the maximum. These exclusions prove
+Theorem~\ref{thm:geometry}.
+
+\paragraph{Reproducibility.}
+The accompanying \path{check_polynomial_triples.py} runs the complete
+calculation with Python and FLINT. The second script,
+\path{crosscheck_polynomial_triples.py}, enumerates columns first and
+matches the individual profiles. It reconstructs the fixed and exceptional
+curves by interpolating in the other order and uses SymPy with its Python
+arithmetic backend to recompute their discriminants. For each nonlinear
+factor of $A$ it verifies a prime of good leading coefficient at which the
+factor has no root. This certifies the rational-root test without an
+irreducibility assumption on that factor. Primes up to 37 suffice.
+Both scripts use FLINT for generic discriminants and squarefree decomposition.
+
+\paragraph{Provenance.}
+OpenAI Codex developed the finite calculation and drafted this note. The
+interpolation and discriminant method, the quartic case, and the equal-degree
+restriction are due to Venkat. The two scripts accompany this review draft.
+
+\begin{thebibliography}{9}
+\bibitem{bs} F.~Beukers and H.~P. Schlickewei,
+\href{https://doi.org/10.4064/aa-78-2-189-199}{The equation $x+y=1$ in finitely generated groups}.
+\emph{Acta Arithmetica} \textbf{78} (1996), 189--199.
+\bibitem{erdos} T.~F. Bloom,
+\href{https://www.erdosproblems.com/931}{Erd\H{o}s Problem 931}, problem database,
+accessed 30 November 2026.
+\bibitem{ll} N.~Lebowitz-Lockard,
+\href{https://arxiv.org/abs/2507.09899}{On pairs of consecutive sequences with the same radicals}.
+arXiv:2507.09899 (2025).
+\bibitem{venkat} S.~Venkat,
+\href{https://hexagonmath.org/2611.00599v1}{Equal prime divisors in disjoint blocks of consecutive integers}.
+Hexagon preprint 2611.00599v1 (2026).
+\end{thebibliography}
+\end{document}
